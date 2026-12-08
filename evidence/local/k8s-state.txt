@@ -1,0 +1,15 @@
+NAME                             STATUS   ROLES           AGE     VERSION         ZONE
+ci-artur-sapashev-7260-agent-a   Ready    <none>          3m45s   v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-agent-b   Ready    <none>          3m42s   v1.35.11+k3s1   eu-central-1b
+ci-artur-sapashev-7260-server    Ready    control-plane   3m50s   v1.35.11+k3s1   eu-central-1a
+NAME                   READY   STATUS    RESTARTS   AGE   IP          NODE                             NOMINAT
+app-66594c4894-dhtxk   1/1     Running   0          12s   10.42.1.6   ci-artur-sapashev-7260-agent-a   <none> 
+NAME   REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+app    Deployment/app   cpu: <unknown>/50%   2         12        1          2m46s
+{"app":"Art exhibitions","owner":"Artur Sapashev (ci-artur-sapashev-7260)","version":"1.0.0","git_sha":"sha-1111111111111111111111111111111111111111","hostname":"app-66594c4894-dhtxk","db_engine":"postgresql","storage_backend":"s3","analytics":true}
+--- files with secrets inside the pod
+uid=10001(app) gid=10001(app) groups=10001(app)
+total 12
+-r--r----- 1 root app 88 Dec  8 08:33 clickhouse_url
+-r--r----- 1 root app 41 Dec  8 08:33 db_password
+-r--r----- 1 root app 41 Dec  8 08:33 secret_key

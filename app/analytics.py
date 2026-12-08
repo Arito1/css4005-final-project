@@ -29,7 +29,7 @@ class Analytics:
         try:
             import clickhouse_connect
 
-            self.client = clickhouse_connect.get_client(dsn=url)
+            self.client = clickhouse_connect.get_client(dsn=url, connect_timeout=2, send_receive_timeout=5)
             self.client.command(DDL)
             log.info("clickhouse analytics enabled")
         except Exception as exc:  # analytics must never take the app down

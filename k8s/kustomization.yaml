@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespaces.yaml
+  - app/app.yaml
+  - app/peak.yaml
+  - monitoring/prometheus.yaml
+  - monitoring/kube-state-metrics.yaml
+  - monitoring/grafana.yaml
+  - monitoring/fluent-bit.yaml
+# Files become ConfigMaps. The name gets a hash, so a changed file restarts its pod.
+configMapGenerator:
+  - name: prometheus
+    namespace: monitoring
+    files: [monitoring/config/prometheus.yml]
+  - name: grafana-provisioning
+    namespace: monitoring
+    files: [monitoring/config/datasource.yml, monitoring/config/dashboards.yml]
+  - name: grafana-dashboards
+    namespace: monitoring
+    files: [monitoring/config/platform.json]
+  - name: fluent-bit
+    namespace: monitoring
+    files: [monitoring/config/fluent-bit.yaml]

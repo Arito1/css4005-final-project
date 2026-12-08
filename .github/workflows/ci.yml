@@ -1,17 +1,38 @@
-# Starting point only: lint + tests. Extending it (build, security scans,
-# push to a registry, deploy, rollback) is part of your project.
+# Every push / PR: lint, tests, secret scan, IaC scan, image build + scan.
+# main only: push the image (tag = git SHA) to ECR and deploy it to the cluster.
+#
+# Repository variables (Settings -> Secrets and variables -> Actions -> Variables):
+#   AWS_ROLE_ARN     output "ci_role_arn" of terraform/bootstrap
+#   DEPLOY_ENABLED   "true" while the platform is running in AWS
 name: ci
 
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "deploy = normal run, rollback = previous version"
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
 
 permissions:
   contents: read
 
+concurrency: # two deployments never run at the same time
+  group: ci-${{ github.ref }}
+
+env:
+  PREFIX: ci-artur-sapashev-7260
+  AWS_REGION: eu-central-1
+  TRIVY: aquasec/trivy:0.77.0
+  GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1
+
 jobs:
   test:
+    if: inputs.action != 'rollback'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,4 +43,86 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: ruff check . && ruff format --check .
-      - run: pytest -q
+      - name: Tests, including the password policy and variant checks
+        run: pytest -q
+      - run: shellcheck -s bash -e SC1091,SC2154,SC2164,SC2034 startup/*.sh scripts/*.sh
+
+  security:
+    if: inputs.action != 'rollback'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # gitleaks checks the whole history
+      - name: Secret scan
+        run: docker run --rm -v "$PWD:/repo" $GITLEAKS git /repo --redact --verbose
+      - name: Infrastructure and Kubernetes scan
+        run: docker run --rm -v "$PWD:/repo" -w /repo $TRIVY config . --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore.yaml
+
+  terraform:
+    if: inputs.action != 'rollback'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - run: terraform fmt -check -recursive terraform
+      - run: |
+          for root in bootstrap platform; do
+            terraform -chdir=terraform/$root init -backend=false -input=false
+            terraform -chdir=terraform/$root validate
+          done
+
+  image:
+    if: inputs.action != 'rollback'
+    needs: [test, security, terraform]
+    runs-on: ubuntu-24.04-arm # the nodes are ARM (Graviton), so build on ARM
+    permissions:
+      contents: read
+      id-token: write # lets this job ask AWS for a short-lived role session
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t app:${{ github.sha }} .
+      - name: Image scan (a fixable CRITICAL stops the pipeline)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock $TRIVY image \
+            --severity HIGH,CRITICAL --ignore-unfixed app:${{ github.sha }}
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock $TRIVY image --quiet \
+            --severity CRITICAL --ignore-unfixed --exit-code 1 app:${{ github.sha }}
+      - if: github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - if: github.ref == 'refs/heads/main' && vars.AWS_ROLE_ARN != ''
+        name: Push with an immutable tag
+        run: |
+          REGISTRY=$(aws sts get-caller-identity --query Account --output text).dkr.ecr.$AWS_REGION.amazonaws.com
+          IMAGE=$REGISTRY/$PREFIX-app:$GITHUB_SHA
+          aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+          # tags cannot be overwritten; on a re-run the image is already there
+          aws ecr describe-images --repository-name $PREFIX-app --image-ids imageTag=$GITHUB_SHA > /dev/null 2>&1 && exit 0
+          docker tag app:$GITHUB_SHA "$IMAGE"
+          docker push "$IMAGE"
+
+  deploy:
+    needs: image
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true' &&
+      (needs.image.result == 'success' || inputs.action == 'rollback')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Deploy and wait for the readiness probes
+        env:
+          ACTION: ${{ inputs.action || 'deploy' }}
+        run: |
+          if [ "$ACTION" = rollback ]; then bash scripts/deploy.sh rollback; else bash scripts/deploy.sh "$GITHUB_SHA"; fi

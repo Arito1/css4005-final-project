@@ -25,7 +25,8 @@ class Item(Base):
 
 class Database:
     def __init__(self, url: str):
-        kwargs = {"pool_pre_ping": True}
+        # At most 5 connections per pod: 12 pods (HPA max) x 5 = 60, below the app_rw limit of 80.
+        kwargs = {"pool_pre_ping": True, "pool_size": 5, "max_overflow": 0}
         if url.startswith("sqlite"):
             kwargs = {"connect_args": {"check_same_thread": False}, "poolclass": StaticPool}
         self.engine = create_engine(url, **kwargs)

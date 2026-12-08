@@ -1,0 +1,27 @@
+--- items before: 5
+primary 10.21.21.10 is off; readyz: {"ready":false,"checks":{"db":false,"storage":true}}
+pg_promote: t
+app works again after 8 s (RTO 3600 s)
+--- items after: 5
+{"title":"Created after the failover","description":"","id":34,"created_at":"2026-12-08T08:20:30.263351","attachment_name":null}
+--- the old primary is back; the guard must stop it:
+TIMEOUT: docker exec ci-pg-a journalctl -u postgresql --no-pager | grep -q REFUSING
+inactive
+--- pg-rejoin:
+new replica of 10.21.22.10
+now a replica
+ client_addr |   state   
+-------------+-----------
+ 10.21.21.10 | streaming
+(1 row)
+
+ id |           title            
+----+----------------------------
+  1 | Colours of the Steppe
+  2 | Silk Road Textiles
+  3 | Light and Concrete
+  4 | New Media Lab
+  5 | Bronze and Gold
+ 34 | Created after the failover
+(6 rows)
+

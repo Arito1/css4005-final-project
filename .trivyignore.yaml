@@ -1,0 +1,26 @@
+# Accepted findings. Every one has a reason; the same list is in REPORT.md, section 10.
+misconfigurations:
+  - id: AWS-0053
+    paths: [terraform/modules/cluster/loadbalancer.tf]
+    statement: The load balancer is the public entry point of the site.
+  - id: AWS-0104
+    paths: [terraform/modules/network/main.tf]
+    statement: Outbound HTTPS (443) only, for packages, images and AWS APIs. Interface endpoints would not fit the $15 budget.
+  - id: AWS-0132
+    paths: [terraform/modules/storage/main.tf, terraform/bootstrap/main.tf]
+    statement: Encrypted with SSE-S3. A customer managed KMS key costs $1 per month and adds no protection in a one-person account.
+  - id: AWS-0095
+    paths: [terraform/modules/monitoring/main.tf]
+    statement: CloudWatch alarms cannot publish to a topic encrypted with the free AWS managed key. Messages hold no secrets.
+  - id: AWS-0028
+    paths: [terraform/modules/cluster/nodes.tf, terraform/modules/database/main.tf]
+    statement: False positive. IMDSv2 is required in the launch template that the instance uses.
+  - id: AWS-0131
+    paths: [terraform/modules/cluster/nodes.tf, terraform/modules/database/main.tf]
+    statement: False positive. The root disk is encrypted in the launch template that the instance uses.
+  - id: KSV-0109
+    paths: [k8s/app/app.yaml]
+    statement: False positive. The ConfigMap holds file paths and policy numbers, not secret values.
+  - id: KSV-0118
+    paths: [k8s/monitoring/fluent-bit.yaml]
+    statement: The log collector must be root to read /var/log. All other capabilities are dropped and the disk is read-only.

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#1f2937">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#374151"/></marker>
+    <style>
+      .b{fill:#fff;stroke:#374151;stroke-width:1.5} .l{stroke:#374151;stroke-width:1.5;fill:none;marker-end:url(#a)}
+      .t{font-weight:600} .s{font-size:12px;fill:#4b5563} .m{text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#fff"/>
+  <text x="24" y="32" font-size="19" class="t">ci-artur-sapashev-7260: Art exhibitions, AWS eu-central-1</text>
+
+  <rect x="350" y="50" width="200" height="38" rx="19" class="b"/><text x="450" y="74" class="m t">Visitors (internet)</text>
+
+  <rect x="24" y="112" width="856" height="664" rx="8" fill="#f9fafb" stroke="#6b7280" stroke-dasharray="6 4"/>
+  <text x="36" y="132" class="t">VPC 10.21.0.0/16</text>
+  <text x="240" y="152" class="m t">Zone A</text><text x="664" y="152" class="m t">Zone B</text>
+
+  <g><rect x="40" y="162" width="400" height="126" rx="6" fill="#dcfce7"/><rect x="464" y="162" width="400" height="126" rx="6" fill="#dcfce7"/>
+  <text x="50" y="181" class="s">public 10.21.1.0/24</text><text x="474" y="181" class="s">public 10.21.2.0/24</text></g>
+  <rect x="200" y="192" width="500" height="44" rx="6" class="b"/><text x="450" y="211" class="m t">Application Load Balancer</text><text x="450" y="228" class="m s">80 redirects to 443, checks /readyz</text>
+  <rect x="56" y="244" width="120" height="36" rx="6" class="b"/><text x="116" y="267" class="m">NAT gateway</text>
+
+  <g><rect x="40" y="304" width="400" height="206" rx="6" fill="#dbeafe"/><rect x="464" y="304" width="400" height="206" rx="6" fill="#dbeafe"/>
+  <text x="50" y="323" class="s">app (private) 10.21.11.0/24</text><text x="474" y="323" class="s">app (private) 10.21.12.0/24</text></g>
+  <rect x="52" y="342" width="160" height="152" rx="6" class="b"/><text x="132" y="364" class="m t">k3s server</text><text x="132" y="382" class="m s">10.21.11.10</text><text x="132" y="408" class="m s">Kubernetes API</text><text x="132" y="426" class="m s">Prometheus</text><text x="132" y="444" class="m s">Grafana</text>
+  <rect x="236" y="334" width="616" height="168" rx="6" fill="none" stroke="#2563eb" stroke-dasharray="5 4"/>
+  <text x="452" y="350" class="m s" fill="#2563eb">Auto Scaling group: 2 to 4 agents</text>
+  <rect x="250" y="360" width="176" height="130" rx="6" class="b"/><text x="338" y="381" class="m t">k3s agent</text><text x="338" y="400" class="m s">Traefik :30080</text>
+  <rect x="478" y="360" width="176" height="130" rx="6" class="b"/><text x="566" y="381" class="m t">k3s agent</text><text x="566" y="400" class="m s">Traefik :30080</text>
+  <rect x="264" y="412" width="148" height="30" rx="4" fill="#bfdbfe"/><text x="338" y="432" class="m">app pod</text><rect x="264" y="450" width="148" height="30" rx="4" fill="#bfdbfe"/><text x="338" y="470" class="m">app pod</text>
+  <rect x="492" y="412" width="148" height="30" rx="4" fill="#bfdbfe"/><text x="566" y="432" class="m">app pod</text><rect x="492" y="450" width="148" height="30" rx="4" fill="#bfdbfe"/><text x="566" y="470" class="m">app pod</text>
+  <text x="754" y="412" class="m s">HPA: 2 to 12 pods</text><text x="754" y="430" class="m s">CPU target 50%</text><text x="754" y="456" class="m s">Peak 18:00-21:00:</text><text x="754" y="474" class="m s">3 nodes, 4 pods</text>
+
+  <g><rect x="40" y="544" width="400" height="216" rx="6" fill="#ffedd5"/><rect x="464" y="544" width="400" height="216" rx="6" fill="#ffedd5"/>
+  <text x="50" y="563" class="s">db (private, own NACL) 10.21.21.0/24</text><text x="474" y="563" class="s">db (private, own NACL) 10.21.22.0/24</text></g>
+  <rect x="236" y="596" width="190" height="104" rx="6" class="b"/><text x="331" y="622" class="m t">PostgreSQL 18</text><text x="331" y="640" class="m">primary</text><text x="331" y="660" class="m s">10.21.21.10</text><text x="331" y="680" class="m s">separate data disk</text>
+  <rect x="478" y="596" width="190" height="104" rx="6" class="b"/><text x="573" y="622" class="m t">PostgreSQL 18</text><text x="573" y="640" class="m">replica</text><text x="573" y="660" class="m s">10.21.22.10</text><text x="573" y="680" class="m s">separate data disk</text>
+  <rect x="52" y="596" width="160" height="104" rx="6" class="b"/><text x="132" y="622" class="m t">ClickHouse</text><text x="132" y="640" class="m">analytics</text><text x="132" y="660" class="m s">10.21.21.20</text><text x="132" y="680" class="m s">separate data disk</text>
+
+  <path class="l" d="M450 88V192"/><path class="l" d="M338 236V360"/><path class="l" d="M566 236V360"/>
+  <path class="l" d="M338 490V596"/><path class="l" d="M520 490V524H380V596"/><path class="l" d="M290 490V530H132V596"/>
+  <path class="l" d="M426 648H478"/><text x="452" y="720" class="m s">streaming replication</text>
+
+  <g>
+    <text x="910" y="132" class="t">AWS services</text>
+    <rect x="910" y="146" width="266" height="84" rx="6" class="b"/><text x="922" y="168" class="t">S3 bucket (gateway endpoint)</text><text x="922" y="188" class="s">attachments, signed links for 60 s</text><text x="922" y="206" class="s">pg_dump every 10 min, kept 14 days</text>
+    <rect x="910" y="244" width="266" height="64" rx="6" class="b"/><text x="922" y="266" class="t">SSM Parameter Store</text><text x="922" y="286" class="s">8 secrets, address of the primary</text>
+    <rect x="910" y="322" width="266" height="64" rx="6" class="b"/><text x="922" y="344" class="t">ECR</text><text x="922" y="364" class="s">immutable image tags = git SHA</text>
+    <rect x="910" y="400" width="266" height="84" rx="6" class="b"/><text x="922" y="422" class="t">CloudWatch and SNS</text><text x="922" y="442" class="s">pod and database logs, dashboard</text><text x="922" y="460" class="s">7 alarms to e-mail</text>
+    <rect x="910" y="498" width="266" height="64" rx="6" class="b"/><text x="922" y="520" class="t">EBS snapshots (DLM)</text><text x="922" y="540" class="s">every hour, kept 14 days</text>
+    <rect x="910" y="592" width="266" height="84" rx="6" fill="#f3e8ff" stroke="#374151" stroke-width="1.5"/><text x="922" y="614" class="t">GitHub Actions</text><text x="922" y="634" class="s">test, scan, build, push to ECR (OIDC)</text><text x="922" y="652" class="s">deploy through one SSM document</text>
+    <rect x="910" y="690" width="266" height="64" rx="6" fill="#f3e8ff" stroke="#374151" stroke-width="1.5"/><text x="922" y="712" class="t">Terraform</text><text x="922" y="732" class="s">state in an encrypted S3 bucket</text>
+  </g>
+</svg>

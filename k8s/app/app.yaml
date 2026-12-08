@@ -1,0 +1,156 @@
+# __NAMES__ in double underscores are filled in by platform-deploy (startup/k3s-server.sh).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: app
+data:
+  APP_NAME: "Art exhibitions"
+  APP_OWNER: "Artur Sapashev (ci-artur-sapashev-7260)"
+  APP_VERSION: "1.0.0"
+  STORAGE_BACKEND: s3
+  BUCKET: __BUCKET__
+  AWS_DEFAULT_REGION: __REGION__
+  PASSWORD_MIN_LENGTH: "12"
+  PASSWORD_REQUIRE_SYMBOL: "false"
+  # Both database servers are listed. The driver picks the one that accepts writes,
+  # so after a failover the app finds the new primary without any configuration change.
+  DB_URL: "postgresql+psycopg://app_rw:${DB_PASSWORD}@/campus?host=__DB_HOST_A__:5432&host=__DB_HOST_B__:5432&target_session_attrs=read-write&connect_timeout=3&sslmode=require"
+  DB_PASSWORD_FILE: /run/secrets/app/db_password
+  SECRET_KEY_FILE: /run/secrets/app/secret_key
+  CLICKHOUSE_URL_FILE: /run/secrets/app/clickhouse_url
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app
+  namespace: app
+  annotations:
+    kubernetes.io/change-cause: "deploy __TAG__"
+spec:
+  # no "replicas": the HorizontalPodAutoscaler owns that number
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels: { app: app }
+  strategy:
+    rollingUpdate: { maxSurge: 1, maxUnavailable: 0 } # never fewer ready pods than before
+  template:
+    metadata:
+      labels: { app: app }
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: { type: RuntimeDefault }
+      # Equal number of pods in each zone. Drained or dead nodes are not counted ("Honor"),
+      # so in a zone failure everything may run in the zone that is left.
+      topologySpreadConstraints:
+        - topologyKey: topology.kubernetes.io/zone
+          maxSkew: 1
+          whenUnsatisfiable: DoNotSchedule
+          nodeTaintsPolicy: Honor
+          labelSelector:
+            matchLabels: { app: app }
+          matchLabelKeys: [pod-template-hash]
+      # Leave a dead node after 30 seconds instead of the default 5 minutes.
+      tolerations:
+        - { key: node.kubernetes.io/not-ready, operator: Exists, effect: NoExecute, tolerationSeconds: 30 }
+        - { key: node.kubernetes.io/unreachable, operator: Exists, effect: NoExecute, tolerationSeconds: 30 }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: __IMAGE__
+          ports:
+            - { name: http, containerPort: 8000 }
+          envFrom:
+            - configMapRef: { name: app-config }
+          env:
+            - { name: GIT_SHA, value: "sha-__TAG__" } # the prefix keeps an all-digit SHA a string
+          # 500m: three pods fill a t4g.small, so more pods really need more nodes
+          resources:
+            requests: { cpu: 500m, memory: 192Mi }
+            limits: { cpu: "1", memory: 384Mi }
+          startupProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 2
+            failureThreshold: 45
+          livenessProbe:
+            httpGet: { path: /healthz, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet: { path: /readyz, port: http }
+            periodSeconds: 5
+            timeoutSeconds: 4
+          lifecycle:
+            preStop:
+              sleep: { seconds: 8 } # Traefik stops sending requests before the app stops
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+          volumeMounts:
+            - { name: secrets, mountPath: /run/secrets/app, readOnly: true }
+            - { name: tmp, mountPath: /tmp }
+      volumes:
+        - name: secrets
+          secret: { secretName: app-secrets, defaultMode: 0400 }
+        - name: tmp
+          emptyDir: { sizeLimit: 100Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+  namespace: app
+spec:
+  selector: { app: app }
+  ports:
+    - { name: http, port: 80, targetPort: http }
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app
+  namespace: app
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: app, port: { name: http } }
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: app
+  namespace: app
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: app }
+  minReplicas: 2
+  maxReplicas: 12 # 4 nodes x 3 pods
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 50 } # variant: hpa_cpu_target
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+---
+# Draining a node may take away only one app pod at a time.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: app
+  namespace: app
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels: { app: app }

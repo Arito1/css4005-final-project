@@ -1,0 +1,11 @@
+--- scheduled peak
+job.batch/test-peak created
+job.batch/test-peak condition met
+NAME   REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+app    Deployment/app   cpu: <unknown>/50%   4         12        2          4m52s
+NAME                   READY   STATUS      RESTARTS   AGE    IP           NODE                             NOM
+app-66594c4894-88cml   1/1     Running     0          7s     10.42.2.9    ci-artur-sapashev-7260-agent-b   <no
+app-66594c4894-mmfn8   1/1     Running     0          111s   10.42.1.8    ci-artur-sapashev-7260-agent-a   <no
+app-66594c4894-nhh6d   1/1     Running     0          56s    10.42.1.10   ci-artur-sapashev-7260-agent-a   <no
+app-66594c4894-sfw7n   1/1     Running     0          7s     10.42.2.8    ci-artur-sapashev-7260-agent-b   <no
+test-peak-tqskl        0/1     Completed   0          44s    10.42.2.7    ci-artur-sapashev-7260-agent-b   <no

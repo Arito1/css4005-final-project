@@ -5,7 +5,11 @@ default chains (instance role / service account / env), which is what the
 project requires. boto3 also honours AWS_ENDPOINT_URL (moto, MinIO...).
 """
 
+import os
 from pathlib import Path
+from urllib.parse import quote
+
+SIGNED_URL_SECONDS = 60
 
 
 class LocalStorage:
@@ -21,6 +25,9 @@ class LocalStorage:
     def get(self, key: str) -> bytes:
         return (self.root / key).read_bytes()
 
+    def signed_url(self, key: str, filename: str) -> str | None:
+        return None  # no signed URLs for a local folder: the app streams the file itself
+
     def check(self) -> bool:
         return self.root.is_dir()
 
@@ -28,15 +35,31 @@ class LocalStorage:
 class S3Storage:
     def __init__(self, bucket: str):
         import boto3
+        from botocore.config import Config
 
         self.bucket = bucket
-        self.client = boto3.client("s3")
+        # Regional endpoint + SigV4: without them the signed link is redirected and its signature breaks.
+        region = boto3.session.Session().region_name
+        endpoint = os.environ.get("AWS_ENDPOINT_URL") or (f"https://s3.{region}.amazonaws.com" if region else None)
+        self.client = boto3.client("s3", endpoint_url=endpoint, config=Config(signature_version="s3v4"))
 
     def put(self, key: str, data: bytes, content_type: str) -> None:
         self.client.put_object(Bucket=self.bucket, Key=key, Body=data, ContentType=content_type)
 
     def get(self, key: str) -> bytes:
         return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
+
+    def signed_url(self, key: str, filename: str) -> str | None:
+        """Temporary link: the client downloads straight from the private bucket."""
+        return self.client.generate_presigned_url(
+            "get_object",
+            Params={
+                "Bucket": self.bucket,
+                "Key": key,
+                "ResponseContentDisposition": f"attachment; filename*=UTF-8''{quote(filename, safe='')}",
+            },
+            ExpiresIn=SIGNED_URL_SECONDS,
+        )
 
     def check(self) -> bool:
         try:
@@ -57,6 +80,9 @@ class GCSStorage:
 
     def get(self, key: str) -> bytes:
         return self.bucket.blob(key).download_as_bytes()
+
+    def signed_url(self, key: str, filename: str) -> str | None:
+        return None  # not used: this project runs on AWS
 
     def check(self) -> bool:
         try:

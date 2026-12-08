@@ -1,0 +1,12 @@
+--- rolling update to a new version
+deployment "app" successfully rolled out
+"git_sha":"sha-2222222222222222222222222222222222222222"
+--- rollback
+deployment "app" successfully rolled out
+deployment.apps/app 
+REVISION  CHANGE-CAUSE
+2         deploy 2222222222222222222222222222222222222222
+3         deploy 1111111111111111111111111111111111111111
+
+"git_sha":"sha-2222222222222222222222222222222222222222"
+requests: 62, not 200: 0

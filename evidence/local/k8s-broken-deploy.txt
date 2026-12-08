@@ -1,0 +1,6 @@
+--- broken version (image does not exist)
+5s          Normal    BackOff                        pod/app-85c5796846-tffxw      Back-off pulling image "local/app:3333333333333333333333333333333333333333"
+NEW VERSION IS NOT READY, rolling back
+deployment.apps/app rolled back
+exit code: 1
+site answers 200

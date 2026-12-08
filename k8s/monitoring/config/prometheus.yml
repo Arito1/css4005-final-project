@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  # every app pod, found through the Kubernetes API
+  - job_name: app
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: { names: [app] }
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_pod_label_app], regex: app, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_phase], regex: Running, action: keep }
+      - { source_labels: [__meta_kubernetes_pod_name], target_label: pod }
+      - { source_labels: [__meta_kubernetes_pod_node_name], target_label: node }
+  # CPU and memory of nodes and pods, straight from kubelet
+  - job_name: kubelet
+    metrics_path: /metrics/resource
+    scheme: https
+    tls_config: { insecure_skip_verify: true } # kubelet certificates are signed by the cluster itself
+    authorization: { credentials_file: /var/run/secrets/kubernetes.io/serviceaccount/token }
+    kubernetes_sd_configs:
+      - role: node
+    relabel_configs:
+      - { source_labels: [__meta_kubernetes_node_name], target_label: node }
+      - { source_labels: [__meta_kubernetes_node_label_topology_kubernetes_io_zone], target_label: zone }
+  - job_name: kube-state-metrics
+    static_configs:
+      - targets: [kube-state-metrics:8080]

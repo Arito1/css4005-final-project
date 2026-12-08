@@ -1,0 +1,8 @@
+--- zone b is drained
+pod/app-66594c4894-lfrzf evicted
+node/ci-artur-sapashev-7260-agent-b drained
+NAME                   READY   STATUS    RESTARTS   AGE   IP           NODE                             NOMINA
+app-66594c4894-mmfn8   1/1     Running   0          66s   10.42.1.8    ci-artur-sapashev-7260-agent-a   <none>
+app-66594c4894-nhh6d   1/1     Running   0          11s   10.42.1.10   ci-artur-sapashev-7260-agent-a   <none>
+requests: 31, not 200: 0
+node/ci-artur-sapashev-7260-agent-b uncordoned

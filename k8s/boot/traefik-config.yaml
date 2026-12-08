@@ -1,0 +1,32 @@
+# Settings for the Traefik that comes with k3s. The server copies this file at boot.
+# One Traefik on every agent; the ALB sends traffic to NodePort 30080 of each node.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    deployment:
+      kind: DaemonSet
+    tolerations: []
+    service:
+      spec:
+        type: NodePort
+        externalTrafficPolicy: Local
+    ports:
+      web:
+        nodePort: 30080
+        forwardedHeaders:
+          trustedIPs: ["10.21.0.0/16"]
+      websecure:
+        expose:
+          default: false
+    logs:
+      access:
+        enabled: true
+        format: json
+        fields:
+          headers:
+            names:
+              X-Request-Id: keep

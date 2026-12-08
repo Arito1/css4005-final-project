@@ -1,0 +1,9 @@
+variable "prefix" { type = string }
+variable "region" { type = string }
+variable "alert_email" { type = string }
+variable "alert_cpu_pct" { type = number }
+variable "alert_5xx_per_min" { type = number }
+variable "alb_arn_suffix" { type = string }
+variable "target_group_arn_suffix" { type = string }
+variable "agents_asg_name" { type = string }
+variable "db_ips" { type = map(string) }

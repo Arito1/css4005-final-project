@@ -1,0 +1,5 @@
+restoring backups/postgres/2026/12/08/0820.dump
+NOTICE:  database "restore_test" does not exist, skipping
+campus: 5 items
+restore_test: 5 items
+restore took 0 seconds (RTO is 1 hour)

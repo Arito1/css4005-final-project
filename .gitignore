@@ -18,3 +18,6 @@ data/
 # keys
 *.pem
 *.key
+
+# my variant values: no secrets inside
+!terraform/platform/terraform.tfvars

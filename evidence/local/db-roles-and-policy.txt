@@ -1,0 +1,36 @@
+ client_addr |   state   | sync_state | replay_lag 
+-------------+-----------+------------+------------
+ 10.21.22.10 | streaming | async      | 
+(1 row)
+
+                                                   version                                                    
+--------------------------------------------------------------------------------------------------------------
+ PostgreSQL 18.7 on x86_64-amazon-linux-gnu, compiled by gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5), 64-bit
+(1 row)
+
+app_rw=> drop table items
+ERROR:  must be owner of table items
+app_rw=> create table hack (id int)
+ERROR:  permission denied for schema public
+LINE 1: create table hack (id int)
+                     ^
+app_ro=> select count(*) from items
+ count 
+-------
+     0
+(1 row)
+
+app_ro=> delete from items
+ERROR:  permission denied for table items
+app_ro=> select count(*) as on_replica from items
+ on_replica 
+------------
+          0
+(1 row)
+
+postgres=> alter role app_ro password 'Short1'
+ERROR:  password is too short
+DETAIL:  password must be at least "passwordcheck.min_password_length" (12) bytes long
+postgres=> alter role app_ro password 'Elevenchar1'
+ERROR:  password is too short
+DETAIL:  password must be at least "passwordcheck.min_password_length" (12) bytes long

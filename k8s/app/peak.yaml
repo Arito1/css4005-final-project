@@ -1,0 +1,78 @@
+# Variant "scheduled-peaks", pod level. Openings are 18:00-21:00 Almaty time:
+#   17:45 the Auto Scaling group adds a node (terraform, aws_autoscaling_schedule)
+#   17:55 at least 4 pods        21:00 back to 2 pods        21:10 back to 2 nodes
+# Test it at any time: kubectl -n app create job --from=cronjob/peak-start test-peak
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: peak
+  namespace: app
+---
+# May change one object in the cluster and nothing else.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: peak
+  namespace: app
+rules:
+  - apiGroups: [autoscaling]
+    resources: [horizontalpodautoscalers]
+    resourceNames: [app]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: peak
+  namespace: app
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: peak }
+subjects:
+  - { kind: ServiceAccount, name: peak, namespace: app }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: peak-start
+  namespace: app
+spec:
+  schedule: "55 17 * * *"
+  timeZone: Asia/Almaty
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: peak
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 65532, seccompProfile: { type: RuntimeDefault } }
+          containers:
+            - name: kubectl
+              image: registry.k8s.io/kubectl:v1.35.3
+              command: [kubectl, patch, hpa, app, --patch, '{"spec":{"minReplicas":4}}']
+              resources:
+                requests: { cpu: 10m, memory: 32Mi }
+                limits: { cpu: 200m, memory: 128Mi }
+              securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: peak-end
+  namespace: app
+spec:
+  schedule: "0 21 * * *"
+  timeZone: Asia/Almaty
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: peak
+          restartPolicy: OnFailure
+          securityContext: { runAsNonRoot: true, runAsUser: 65532, seccompProfile: { type: RuntimeDefault } }
+          containers:
+            - name: kubectl
+              image: registry.k8s.io/kubectl:v1.35.3
+              command: [kubectl, patch, hpa, app, --patch, '{"spec":{"minReplicas":2}}']
+              resources:
+                requests: { cpu: 10m, memory: 32Mi }
+                limits: { cpu: 200m, memory: 128Mi }
+              securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
