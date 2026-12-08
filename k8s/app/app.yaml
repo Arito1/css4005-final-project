@@ -11,7 +11,7 @@ data:
   STORAGE_BACKEND: s3
   BUCKET: __BUCKET__
   AWS_DEFAULT_REGION: __REGION__
-  PASSWORD_MIN_LENGTH: "12"
+  PASSWORD_MIN_LENGTH: "8"
   PASSWORD_REQUIRE_SYMBOL: "false"
   # Both database servers are listed. The driver picks the one that accepts writes,
   # so after a failover the app finds the new primary without any configuration change.
