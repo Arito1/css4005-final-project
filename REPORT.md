@@ -113,7 +113,7 @@ Evidence (`systemctl status`, `ss -tulpn`): [05-hardening-node.txt](evidence/clo
 
 Evidence: [01-nodes.txt](evidence/cloud/01-nodes.txt), [02-pods.txt](evidence/cloud/02-pods.txt), [03-rollout.txt](evidence/cloud/03-rollout.txt).
 
-**Rolling update and rollback.** `maxUnavailable: 0` and an 8-second `preStop` pause, so Traefik stops sending requests before a pod stops. In the local rehearsal an update and a rollback gave 62 requests and 0 errors ([k8s-rollout.txt](evidence/local/k8s-rollout.txt)). TODO: the same in AWS.
+**Rolling update and rollback.** `maxUnavailable: 0` and an 8-second `preStop` pause, so Traefik stops sending requests before a pod stops. In AWS I sent one request per second during both: the update gave 243 requests and 0 errors, the rollback 99 requests and 0 errors ([33-update-rollback.txt](evidence/cloud/33-update-rollback.txt)).
 
 **Node / zone drill.** [drill-zone.sh](scripts/drill-zone.sh) terminated the node in zone B. The site answered all 162 requests; a new pod and a new node started in zone A ([21-zone-drill.txt](evidence/cloud/21-zone-drill.txt)).
 
@@ -228,9 +228,15 @@ I did not use the AWS policy `AmazonSSMManagedInstanceCore`, because it allows `
 ## 9. Containers and CI/CD
 
 - **Image.** Multi-stage build, user 10001, health check. The ECR tag is the git SHA and cannot be overwritten. Trivy: no fixable HIGH or CRITICAL findings on 8 December 2026.
-- **Pipeline** ([ci.yml](.github/workflows/ci.yml)): lint, tests and shellcheck; gitleaks and Trivy config; Terraform fmt and validate; image build and scan; push; deploy. TODO: a green run and a run blocked by a check.
+- **Pipeline** ([ci.yml](.github/workflows/ci.yml)): lint, tests and shellcheck; gitleaks and Trivy config; Terraform fmt and validate; image build and scan; push; deploy. Green run with a deployment: [e164dc3](https://github.com/Arito1/css4005-final-project/actions/runs/48150162382). In [pull request 1](https://github.com/Arito1/css4005-final-project/pull/1) I changed the minimum password length from 12 to 8, against my variant. The job `test` failed, so `image` and `deploy` did not run. I closed it without merging.
+
+  ![Run blocked by a test](evidence/cloud/screens/11-blocked-by-test.png)
+
 - **Deploy.** CI uploads the manifests to S3 and starts the SSM document `ci-artur-sapashev-7260-deploy`. The server applies them and waits for the readiness probes. If they do not pass, it goes back to the previous version and the job fails ([rehearsal](evidence/local/k8s-broken-deploy.txt)).
-- **Rollback.** Run the workflow with action `rollback`. TODO: screenshot.
+- **Rollback.** Run the workflow with action `rollback` ([run](https://github.com/Arito1/css4005-final-project/actions/runs/48151185231)). It skips the build and returns to the previous version in 36 seconds.
+
+  ![Rollback run](evidence/cloud/screens/10-rollback.png)
+
 - **Sign-in to AWS.** GitHub OIDC: the job gets a role for one hour, only from the `main` branch of this repository. There are no AWS keys in GitHub to steal.
 
 ## 10. Security checks: findings
@@ -289,7 +295,9 @@ TODO: timing of `terraform destroy` and `terraform apply`, and the working site 
 | replication-lag | replica more than 60 seconds behind, or disconnected, for 5 minutes |
 | db-disk-a, db-disk-b | data disk above 80% |
 
-**Alarm test.** I stopped the replica. `replication-lag` sent an e-mail, but only after 10 minutes instead of 5 ([32-replication-alarm.txt](evidence/cloud/32-replication-alarm.txt)). The metric was simply missing, and CloudWatch waits longer for missing data. Now the script sends 9999 when no replica is connected. When the replica came back, the alarm returned to OK. TODO: screenshots of the two e-mails.
+**Alarm test.** I stopped the replica. `replication-lag` sent an e-mail, but only after 10 minutes instead of 5 ([32-replication-alarm.txt](evidence/cloud/32-replication-alarm.txt)). The metric was simply missing, and CloudWatch waits longer for missing data. Now the script sends 9999 when no replica is connected. When the replica came back, the alarm returned to OK. The second e-mail is [here](evidence/cloud/screens/09-ok-email.png).
+
+![E-mail of the alarm](evidence/cloud/screens/08-alarm-email.png)
 
 **Logs.** Fluent Bit sends pod logs and the CloudWatch agent sends database logs to CloudWatch Logs, kept for 7 days. The saved query `follow-request-id` finds one request first in Traefik and then in the app. Evidence: [20-request-id.txt](evidence/cloud/20-request-id.txt).
 
