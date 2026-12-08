@@ -1,0 +1,35 @@
+# ci-artur-sapashev-7260, 2026-12-08 12:09:00 UTC, Prometheus and HPA events, load test with 300 requests per second
+UTC      requests/s   pod cpu %        pods      agents
+11:44             2           1           2           3
+11:45             2           1           2           2
+11:46             1           1           2           2
+11:47             1           0           2           3
+11:48             3           1           2           3
+11:49            11           4           2           2
+11:50            13           4           2           2
+11:51            85          27           2           2
+11:52           182          63           2           2
+11:53           272          71           3           2
+11:54           302          48           5           2
+11:55           302          48           5           2
+11:56           302          49           5           2
+11:57           302          48           5           2
+11:58           302          48           5           2
+11:59           302          48           5           2
+12:00           302          48           5           2
+12:01           302          49           5           2
+12:02           302          49           5           2
+12:03           297          49           5           2
+12:04            87          18           5           2
+12:05            12           2           5           2
+12:06            11           2           2           2
+12:07            11           4           2           2
+12:08             9           4           2           2
+12:09             1           0           2           2
+
+33m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 2; reason: Current number of replicas below Spec.MinReplicas
+17m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 3; reason: cpu resource utilization (percentage of request) above target
+16m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 5; reason: cpu resource utilization (percentage of request) above target
+3m57s       Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 4; reason: All metrics below target
+3m27s       Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 2; reason: All metrics below target
+	

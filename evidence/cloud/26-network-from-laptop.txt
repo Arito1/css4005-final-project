@@ -1,0 +1,19 @@
+# ci-artur-sapashev-7260, 2026-12-08 12:20:48 UTC, from my laptop
+10.21.21.10:5432 not reachable
+10.21.22.10:5432 not reachable
+10.21.21.20:8123 not reachable
+
+servers with a public address (empty = none):
+all servers:
+---------------------------------------------------------------------------------------------
+|                                     DescribeInstances                                     |
++------------------------------------+------------+----------------+---------------+--------+
+|  ci-artur-sapashev-7260-postgres-b |  t4g.micro |  eu-central-1b |  10.21.22.10  |  None  |
+|  ci-artur-sapashev-7260-k3s-agent  |  t4g.small |  eu-central-1b |  10.21.12.157 |  None  |
+|  ci-artur-sapashev-7260-k3s-server |  t4g.small |  eu-central-1a |  10.21.11.10  |  None  |
+|  ci-artur-sapashev-7260-clickhouse |  t4g.small |  eu-central-1a |  10.21.21.20  |  None  |
+|  ci-artur-sapashev-7260-postgres-a |  t4g.micro |  eu-central-1a |  10.21.21.10  |  None  |
+|  ci-artur-sapashev-7260-k3s-agent  |  t4g.small |  eu-central-1b |  10.21.12.252 |  None  |
+|  ci-artur-sapashev-7260-k3s-agent  |  t4g.small |  eu-central-1a |  10.21.11.163 |  None  |
+|  ci-artur-sapashev-7260-k3s-agent  |  t4g.small |  eu-central-1a |  10.21.11.129 |  None  |
++------------------------------------+------------+----------------+---------------+--------+

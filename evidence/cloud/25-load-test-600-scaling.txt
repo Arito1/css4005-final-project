@@ -1,0 +1,44 @@
+# ci-artur-sapashev-7260, 2026-12-08 12:29:14 UTC, Prometheus, HPA events and Auto Scaling group, 600 requests per second
+UTC      requests/s   pod cpu %        pods      agents
+12:04            21           9           5           2
+12:05            12           2           5           2
+12:06            10           3           2           2
+12:07            11           5           2           2
+12:08             4           4           2           2
+12:09             2           0           2           2
+12:10            11           4           2           2
+12:11            12           5           2           2
+12:12           144          40           2           2
+12:13           309          81           3           2
+12:14           500          77           8           2
+12:15           601          83          10           2
+12:16           591          80          10           2
+12:17           603          86          10           2
+12:18           557          84          10           3
+12:19           603          70          10           3
+12:20           603          72          10           3
+12:21           603          72          10           3
+12:22           591          62          10           4
+12:23           604          49          10           4
+12:24           604          49          10           4
+12:25           244          29          10           4
+12:26            14           1          10           4
+12:27            13           1           6           4
+12:28            11           4           2           4
+12:29            12           5           2           4
+
+54m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 2; reason: Current number of replicas below Spec.MinReplicas
+16m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 3; reason: cpu resource utilization (percentage of request) above target
+16m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 5; reason: cpu resource utilization (percentage of request) above target
+15m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 8; reason: cpu resource utilization (percentage of request) above target
+14m         Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 10; reason: cpu resource utilization (percentage of request) above target
+2m41s       Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 8; reason: All metrics below target
+2m26s       Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 6; reason: All metrics below target
+2m11s       Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 4; reason: All metrics below target
+116s        Normal    SuccessfulRescale              horizontalpodautoscaler/app   New size: 2; reason: All metrics below target
+	
+2026-12-08T12:20:30.921000+00:00	Launching a new EC2 instance: i-053e95795cf92bbd9	At 2026-12-08T12:20:25Z a monitor alarm TargetTracking-ci-artur-sapashev-7260-agents-AlarmHigh-352a7102-2939-4819-92c4-f7b181d491c0 in state ALARM triggered policy ci-artur-sapashev-7260-cpu-target changing the desired capacity from 3 to 4.  At 2026-12-08T12:20:29Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 3 to 4.
+2026-12-08T12:16:35.607000+00:00	Launching a new EC2 instance: i-09bbb7d9d933c98f0	At 2026-12-08T12:16:25Z a monitor alarm TargetTracking-ci-artur-sapashev-7260-agents-AlarmHigh-352a7102-2939-4819-92c4-f7b181d491c0 in state ALARM triggered policy ci-artur-sapashev-7260-cpu-target changing the desired capacity from 2 to 3.  At 2026-12-08T12:16:33Z an instance was started in response to a difference between desired and actual capacity, increasing the capacity from 2 to 3.
+2026-12-08T11:45:58.922000+00:00	Terminating EC2 instance: i-07f6efe658d4145c7	At 2026-12-08T11:45:47Z instances were launched to balance instances in zones  eu-central-1a eu-central-1b with other zones resulting in more than desired number of instances in the group.  At 2026-12-08T11:45:58Z an instance was taken out of service in response to a difference between desired and actual capacity, shrinking the capacity from 3 to 2.  At 2026-12-08T11:45:58Z instance i-07f6efe658d4145c7 was selected for termination.
+2026-12-08T11:45:49.149000+00:00	Launching a new EC2 instance: i-01198b4ba65138891	At 2026-12-08T11:45:38Z a user request added the zones eu-central-1b to this AutoScalingGroup and the group may require rebalancing.  At 2026-12-08T11:45:47Z availability zones  eu-central-1a eu-central-1b had  2 0 instances respectively. An instance was launched to aid in balancing the group's zones.
+None

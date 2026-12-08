@@ -1,0 +1,6 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:36:35 UTC
+NAME                                         STATUS   ROLES           AGE     VERSION         INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                        KERNEL-VERSION                     CONTAINER-RUNTIME          ZONE
+ci-artur-sapashev-7260-i-0193dbcfa3e8159e7   Ready    <none>          9m25s   v1.35.11+k3s1   10.21.12.225   <none>        Amazon Linux 2023.12.20261204   6.18.65-130.183.amzn2023.aarch64   containerd://2.2.10-k3s1   eu-central-1b
+ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   Ready    <none>          9m25s   v1.35.11+k3s1   10.21.11.163   <none>        Amazon Linux 2023.12.20261204   6.18.65-130.183.amzn2023.aarch64   containerd://2.2.10-k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   Ready    control-plane   10m     v1.35.11+k3s1   10.21.11.10    <none>        Amazon Linux 2023.12.20261204   6.18.65-130.183.amzn2023.aarch64   containerd://2.2.10-k3s1   eu-central-1a
+	

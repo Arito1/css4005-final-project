@@ -1,0 +1,52 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:39:45 UTC
+{
+    "queryLanguage": "CWLI",
+    "results": [
+        [
+            {
+                "field": "@timestamp",
+                "value": "2026-12-08 11:39:49.383"
+            },
+            {
+                "field": "@logStream",
+                "value": "ci-artur-sapashev-7260-i-03a7c7fe93da8ab52/pod.var.log.containers.app-5778c49f77-vbcnt_app_app-1518c9459988a0be1997762503e65309ac82e22387d9fc48bf1ff1531538d1a9.log"
+            },
+            {
+                "field": "@message",
+                "value": "{\"ts\":\"2026-12-08T11:39:49.383+00:00\",\"level\":\"INFO\",\"logger\":\"campus\",\"msg\":\"request\",\"request_id\":\"trace-1796729985\",\"method\":\"GET\",\"path\":\"/api/items\",\"status\":200,\"duration_ms\":7.1,\"time\":\"2026-12-08T11:39:49.383766094Z\",\"stream\":\"stdout\",\"_p\":\"F\"}"
+            },
+            {
+                "field": "@ptr",
+                "value": "hotstore:NTMzMjA2NTQ0MTgwOi9jaS1hcnR1ci1zYXBhc2hldi03MjYwL3BvZHMfMTc5NjcyOTk5MB8xNzk2NzI5OTkwMzcxHzMzMjQzMTMyNTUwMjk0NTU1MTcfMB8xNzk2NzI5OTg5Mzgz"
+            }
+        ],
+        [
+            {
+                "field": "@timestamp",
+                "value": "2026-12-08 11:39:49.384"
+            },
+            {
+                "field": "@logStream",
+                "value": "ci-artur-sapashev-7260-i-03a7c7fe93da8ab52/pod.var.log.containers.traefik-2kwkp_kube-system_traefik-84c47bc1d1d57e846d361ffb57708e07a7d71a68ac49ae075b27000655ceda13.log"
+            },
+            {
+                "field": "@message",
+                "value": "{\"ClientAddr\":\"10.21.1.163:3190\",\"ClientHost\":\"my-laptop\",\"ClientPort\":\"3190\",\"ClientUsername\":\"-\",\"DownstreamContentSize\":973,\"DownstreamStatus\":200,\"Duration\":9025637,\"KubernetesIngressName\":\"app\",\"KubernetesIngressNamespace\":\"app\",\"KubernetesServiceName\":\"app\",\"KubernetesServiceNamespace\":\"app\",\"KubernetesServicePort\":\"http\",\"OriginContentSize\":973,\"OriginDuration\":8929242,\"OriginStatus\":200,\"Overhead\":96395,\"RequestAddr\":\"ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com\",\"RequestContentSize\":0,\"RequestCount\":149,\"RequestHost\":\"ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com\",\"RequestMethod\":\"GET\",\"RequestPath\":\"/api/items\",\"RequestPort\":\"-\",\"RequestProtocol\":\"HTTP/1.1\",\"RequestScheme\":\"http\",\"RetryAttempts\":0,\"RouterName\":\"app-app@kubernetes\",\"ServiceAddr\":\"10.42.2.3:8000\",\"ServiceName\":\"app-app-http@kubernetes\",\"ServiceURL\":\"http://10.42.2.3:8000\",\"StartLocal\":\"2026-12-08T11:39:49.375279727Z\",\"StartUTC\":\"2026-12-08T11:39:49.375279727Z\",\"downstream_X-Request-Id\":\"trace-1796729985\",\"entryPointName\":\"web\",\"level\":\"info\",\"msg\":\"\",\"origin_X-Request-Id\":\"trace-1796729985\",\"request_X-Request-Id\":\"trace-1796729985\",\"time\":\"2026-12-08T11:39:49.384527701Z\",\"stream\":\"stdout\",\"_p\":\"F\"}"
+            },
+            {
+                "field": "@ptr",
+                "value": "hotstore:NTMzMjA2NTQ0MTgwOi9jaS1hcnR1ci1zYXBhc2hldi03MjYwL3BvZHMfMTc5NjcyOTk5MB8xNzk2NzI5OTkwMzcxHzc5OTUyNzczOTcwODM5MTM2ODcfMB8xNzk2NzI5OTg5Mzg0"
+            }
+        ]
+    ],
+    "statistics": {
+        "recordsMatched": 2.0,
+        "recordsScanned": 1816.0,
+        "estimatedRecordsSkipped": 0.0,
+        "bytesScanned": 553371.0,
+        "estimatedBytesSkipped": 0.0,
+        "logGroupsScanned": 1.0,
+        "resultCount": 2.0
+    },
+    "status": "Complete"
+}

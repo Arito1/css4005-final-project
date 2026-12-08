@@ -1,0 +1,5 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:38:36 UTC
+link: https://s3.eu-central-1.amazonaws.com/ci-artur-sapashev-7260-data/items/6/601cabf1970f43ea8b4bcd577a868f8d?...
+now:              HTTP 200
+without signature: HTTP 403
+after 65 seconds: HTTP 403

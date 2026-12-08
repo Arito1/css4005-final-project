@@ -1,0 +1,46 @@
+# ci-artur-sapashev-7260, 2026-12-08 12:29:14 UTC, k6 from my laptop, load/peak.js, peak 600 requests per second
+time="2026-12-08T12:27:50Z" level=warning msg="Request Failed" error="Get \"https://ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com/api/items?limit=100\": unexpected EOF"
+time="2026-12-08T12:27:50Z" level=warning msg="Request Failed" error="Get \"https://ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com/api/items?limit=100\": unexpected EOF"
+time="2026-12-08T12:27:51Z" level=warning msg="Request Failed" error="Get \"https://ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com/api/items?limit=100\": unexpected EOF"
+time="2026-12-08T12:27:51Z" level=warning msg="Request Failed" error="Get \"https://ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com/api/items?limit=100\": unexpected EOF"
+time="2026-12-08T12:28:11Z" level=warning msg="Request Failed" error="Get \"https://ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com/api/items?limit=100\": dial: i/o timeout"
+time="2026-12-08T12:28:12Z" level=warning msg="Request Failed" error="Get \"https://ci-artur-sapashev-7260-alb-857528684.eu-central-1.elb.amazonaws.com/api/items?limit=100\": dial: i/o timeout"
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<1000' p(95)=173.67ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.06%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 435919 363.286771/s
+    checks_succeeded...: 99.93% 435616 out of 435919
+    checks_failed......: 0.06%  303 out of 435919
+
+    ✗ status is 200
+      ↳  99% — ✓ 435616 / ✗ 303
+
+    HTTP
+    http_req_duration..............: avg=147.64ms min=0s      med=120.38ms max=59.99s p(90)=140.93ms p(95)=173.67ms
+      { expected_response:true }...: avg=134.31ms min=86.37ms med=120.37ms max=3.22s  p(90)=140.8ms  p(95)=172.62ms
+    http_req_failed................: 0.06%  303 out of 435919
+    http_reqs......................: 435919 363.286771/s
+
+    EXECUTION
+    dropped_iterations.............: 880    0.733376/s
+    iteration_duration.............: avg=149.42ms min=99.11ms med=120.56ms max=1m0s   p(90)=141.33ms p(95)=175.91ms
+    iterations.....................: 435919 363.286771/s
+    vus............................: 1      min=1             max=592
+    vus_max........................: 600    min=100           max=600
+
+    NETWORK
+    data_received..................: 492 MB 410 kB/s
+    data_sent......................: 20 MB  17 kB/s
+
+
+

@@ -1,0 +1,10 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:38:33 UTC
+HTTP/1.1 200 OK
+Date: Tue, 08 Dec 2026 11:38:37 GMT
+Content-Type: application/json
+Content-Length: 249
+Connection: keep-alive
+Server: uvicorn
+X-Request-Id: 8c0fe55856c54343
+
+{"app":"Art exhibitions","owner":"Artur Sapashev (ci-artur-sapashev-7260)","version":"1.0.0","git_sha":"sha-7b9347868c55c8ecb1f9eabbedbb90b848220c39","hostname":"app-5778c49f77-vbcnt","db_engine":"postgresql","storage_backend":"s3","analytics":true}

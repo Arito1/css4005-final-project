@@ -135,9 +135,9 @@ put() { aws cloudwatch put-metric-data --namespace "$PREFIX" --metric-name "$1" 
 put DiskUsedPercent "$(df --output=pcent /var/lib/pgsql | tr -dc 0-9)" --dimensions "Host=$MY_IP"
 if [ "$(sql 'select pg_is_in_recovery()')" = f ]; then
   put Connections "$(sql "select count(*) from pg_stat_activity where datname='campus'")"
-  # no connected replica = no data point = the alarm fires (missing data is "breaching")
+  # no connected replica: send a big number. CloudWatch waits about 10 minutes when data is only missing
   LAG=$(sql "select coalesce(extract(epoch from replay_lag), 0) from pg_stat_replication where state='streaming' limit 1")
-  if [ -n "$LAG" ]; then put ReplicationLagSeconds "$LAG"; fi
+  put ReplicationLagSeconds "${LAG:-9999}"
 fi
 EOF
 

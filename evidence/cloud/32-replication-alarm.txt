@@ -1,0 +1,7 @@
+19:48:50 stop PostgreSQL on the replica
+20:02:24 alarm: ALARM. Start PostgreSQL on the replica
+20:04:12 alarm: OK
+2026-12-09T01:04:05.926000+05:00	Action	Successfully executed action ...ci-artur-sapashev-7260-alerts
+2026-12-09T01:04:05.883000+05:00	StateUpdate	Alarm updated from ALARM to OK
+2026-12-09T00:59:05.932000+05:00	Action	Successfully executed action ...ci-artur-sapashev-7260-alerts
+2026-12-09T00:59:05.886000+05:00	StateUpdate	Alarm updated from OK to ALARM

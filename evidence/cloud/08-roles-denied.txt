@@ -1,0 +1,13 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:37:42 UTC
+ERROR:  must be owner of table items
+ERROR:  permission denied for schema public
+LINE 1: create table hack (id int)
+                     ^
+ count 
+-------
+     5
+(1 row)
+
+ERROR:  permission denied for table items
+	failed to run commands: exit status 1
+command status: Failed

@@ -1,0 +1,22 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:40:54 UTC
+--- before
+NAME                                         STATUS   ROLES           AGE   VERSION         ZONE
+ci-artur-sapashev-7260-i-0193dbcfa3e8159e7   Ready    <none>          13m   v1.35.11+k3s1   eu-central-1b
+ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   Ready    <none>          13m   v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   Ready    control-plane   15m   v1.35.11+k3s1   eu-central-1a
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE                                         NOMINATED NODE   READINESS GATES
+app-5778c49f77-lzksw   1/1     Running   0          5m41s   10.42.1.6   ci-artur-sapashev-7260-i-0193dbcfa3e8159e7   <none>           <none>
+app-5778c49f77-vbcnt   1/1     Running   0          5m57s   10.42.2.3   ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   <none>           <none>
+	
+--- terminating zone-B nodes: i-0193dbcfa3e8159e7
+InProgress
+--- after 4 minutes
+NAME                                         STATUS   ROLES           AGE    VERSION         ZONE
+ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   Ready    <none>          18m    v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-07f6efe658d4145c7   Ready    <none>          3m9s   v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   Ready    control-plane   19m    v1.35.11+k3s1   eu-central-1a
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE                                         NOMINATED NODE   READINESS GATES
+app-5778c49f77-92qtn   1/1     Running   0          3m24s   10.42.2.5   ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   <none>           <none>
+app-5778c49f77-vbcnt   1/1     Running   0          10m     10.42.2.3   ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   <none>           <none>
+	
+requests: 162, not 200: 0

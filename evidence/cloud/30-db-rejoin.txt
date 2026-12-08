@@ -1,0 +1,14 @@
+# ci-artur-sapashev-7260, 2026-12-08 19:44 UTC
+pending
+--- the guard refuses to start the old primary by itself:
+Dec 08 19:47:19 ip-10-21-21-10.eu-central-1.compute.internal pg-guard[2377]: REFUSING TO START: this node (10.21.21.10) is not the current primary (10.21.22.10). Run pg-rejoin.
+	
+--- rebuild it as a replica:
+new replica of 10.21.22.10
+	
+ client_addr |   state   |   replay_lag   
+-------------+-----------+----------------
+ 10.21.21.10 | streaming | 00:00:00.04232
+(1 row)
+
+	

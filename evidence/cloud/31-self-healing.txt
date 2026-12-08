@@ -1,0 +1,35 @@
+# ci-artur-sapashev-7260, 2026-12-08 19:49:01 UTC
+NAME                                         STATUS   ROLES           AGE     VERSION         ZONE
+ci-artur-sapashev-7260-i-053e95795cf92bbd9   Ready    <none>          7h27m   v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-09bbb7d9d933c98f0   Ready    <none>          7h31m   v1.35.11+k3s1   eu-central-1b
+ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   Ready    control-plane   8h      v1.35.11+k3s1   eu-central-1a
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE                                         NOMINATED NODE   READINESS GATES
+app-5778c49f77-rqcqw   1/1     Running   0          3h38m   10.42.7.7   ci-artur-sapashev-7260-i-09bbb7d9d933c98f0   <none>           <none>
+app-5778c49f77-zmtkp   1/1     Running   0          7h6m    10.42.9.6   ci-artur-sapashev-7260-i-053e95795cf92bbd9   <none>           <none>
+prometheus-84b974659-sbcvk            1/1     Running   0          8h      10.42.0.6   ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   <none>           <none>
+	
+--- 19:49:21 delete pod app-5778c49f77-rqcqw
+pod "app-5778c49f77-rqcqw" deleted from app namespace
+deployment "app" successfully rolled out
+NAME                   READY   STATUS    RESTARTS   AGE
+app-5778c49f77-s6fb9   1/1     Running   0          10s
+app-5778c49f77-zmtkp   1/1     Running   0          7h7m
+	
+requests: 26, not 200: 0
+--- 19:49:55 terminate node VM i-053e95795cf92bbd9
+shutting-down
+--- 19:55:27 5.5 minutes later
+NAME                                         STATUS   ROLES           AGE     VERSION         ZONE
+ci-artur-sapashev-7260-i-0088d255f3484f02b   Ready    <none>          4m      v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-09bbb7d9d933c98f0   Ready    <none>          7h38m   v1.35.11+k3s1   eu-central-1b
+ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   Ready    control-plane   8h      v1.35.11+k3s1   eu-central-1a
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE                                         NOMINATED NODE   READINESS GATES
+app-5778c49f77-8hnv9   1/1     Running   0          5m27s   10.42.7.9   ci-artur-sapashev-7260-i-09bbb7d9d933c98f0   <none>           <none>
+app-5778c49f77-s6fb9   1/1     Running   0          6m8s    10.42.7.8   ci-artur-sapashev-7260-i-09bbb7d9d933c98f0   <none>           <none>
+	
+2026-12-08T19:50:37.223000+00:00	Launching a new EC2 instance: i-0088d255f3484f02b	At 2026-12-08T19:50:35Z an instance was launched in response to an unhealthy instance needing to be replaced.
+2026-12-08T19:50:35.654000+00:00	Terminating EC2 instance: i-053e95795cf92bbd9	At 2026-12-08T19:50:35Z an instance was taken out of service in response to an EC2 health check indicating it has been terminated or stopped.
+None
+requests: 253, not 200: 5
+first error: 00:50:06 502
+last error:  00:50:22 000

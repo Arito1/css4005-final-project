@@ -1,0 +1,27 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:36:45 UTC
+NAME                   READY   STATUS    RESTARTS   AGE    IP          NODE                                         NOMINATED NODE   READINESS GATES
+app-5778c49f77-lzksw   1/1     Running   0          89s    10.42.1.6   ci-artur-sapashev-7260-i-0193dbcfa3e8159e7   <none>           <none>
+app-5778c49f77-vbcnt   1/1     Running   0          105s   10.42.2.3   ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   <none>           <none>
+NAME                                      REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/app   Deployment/app   cpu: 0%/50%   2         12        2          104s
+
+NAME                            CLASS     HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/app   traefik   *                 80      104s
+
+NAME          TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+service/app   ClusterIP   10.43.102.188   <none>        80/TCP    105s
+
+NAME                             MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+poddisruptionbudget.policy/app   N/A             1                 1                     105s
+
+NAME                       SCHEDULE      TIMEZONE      SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/peak-end     0 21 * * *    Asia/Almaty   False     0        <none>          105s
+cronjob.batch/peak-start   55 17 * * *   Asia/Almaty   False     0        <none>          105s
+NAME                                  READY   STATUS    RESTARTS   AGE    IP          NODE                                         NOMINATED NODE   READINESS GATES
+fluent-bit-bbbgq                      1/1     Running   0          104s   10.42.2.4   ci-artur-sapashev-7260-i-03a7c7fe93da8ab52   <none>           <none>
+fluent-bit-k7sqc                      1/1     Running   0          104s   10.42.1.5   ci-artur-sapashev-7260-i-0193dbcfa3e8159e7   <none>           <none>
+fluent-bit-qpl4z                      1/1     Running   0          104s   10.42.0.4   ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   <none>           <none>
+grafana-858d4c8774-rp7k8              1/1     Running   0          104s   10.42.0.7   ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   <none>           <none>
+kube-state-metrics-7f96759d64-jh5pg   1/1     Running   0          104s   10.42.0.5   ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   <none>           <none>
+prometheus-84b974659-sbcvk            1/1     Running   0          104s   10.42.0.6   ci-artur-sapashev-7260-i-0f5b5de3dc567d55f   <none>           <none>
+	

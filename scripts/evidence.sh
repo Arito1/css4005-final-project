@@ -61,7 +61,8 @@ request_id() {
   query=$(aws logs start-query --log-group-name "/$PREFIX/pods" --start-time $(($(date +%s) - 600)) --end-time "$(date +%s)" \
     --query-string "fields @timestamp, @logStream, @message | filter @message like /$id/ | sort @timestamp asc" --query queryId --output text)
   sleep 8
-  aws logs get-query-results --query-id "$query"
+  # the repository is public: hide the address of my laptop
+  aws logs get-query-results --query-id "$query" | sed -E 's/(ClientHost[^0-9]*)[0-9.]+/\1my-laptop/'
 }
 save 20-request-id request_id
 echo "done: evidence/cloud"

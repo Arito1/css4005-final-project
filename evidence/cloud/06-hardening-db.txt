@@ -1,0 +1,30 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:37:24 UTC
+● postgresql.service - PostgreSQL database server
+     Loaded: loaded (/usr/lib/systemd/system/postgresql.service; enabled; preset: disabled)
+    Drop-In: /etc/systemd/system/postgresql.service.d
+             └─guard.conf
+     Active: active (running) since Tue 2026-12-08 11:25:57 UTC; 11min ago
+   Main PID: 17744 (postgres)
+      Tasks: 13 (limit: 1076)
+     Memory: 66.7M
+        CPU: 1.457s
+     CGroup: /system.slice/postgresql.service
+             ├─17744 /usr/bin/postgres -D /var/lib/pgsql/data
+             ├─17820 "postgres: logger "
+Netid State  Recv-Q Send-Q                 Local Address:Port Peer Address:PortProcess                                    
+udp   UNCONN 0      0                          127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=2018,fd=5))         
+udp   UNCONN 0      0                   10.21.21.10%ens5:68        0.0.0.0:*    users:(("systemd-network",pid=1813,fd=17))
+udp   UNCONN 0      0                              [::1]:323          [::]:*    users:(("chronyd",pid=2018,fd=6))         
+udp   UNCONN 0      0      [fe80::ff:d4ff:fe2f:1bb]%ens5:546          [::]:*    users:(("systemd-network",pid=1813,fd=19))
+tcp   LISTEN 0      200                          0.0.0.0:5432      0.0.0.0:*    users:(("postgres",pid=17744,fd=7))       
+tcp   LISTEN 0      200                             [::]:5432         [::]:*    users:(("postgres",pid=17744,fd=8))       
+disabled
+enabled
+NAME          MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+nvme0n1       259:0    0   8G  0 disk 
+├─nvme0n1p1   259:1    0   8G  0 part /
+└─nvme0n1p128 259:2    0  10M  0 part /boot/efi
+nvme1n1       259:3    0  10G  0 disk /var/lib/pgsql
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme1n1     10G  185M  9.8G   2% /var/lib/pgsql
+	

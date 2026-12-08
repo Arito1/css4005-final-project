@@ -1,0 +1,28 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:37:14 UTC
+● k3s.service - Lightweight Kubernetes
+     Loaded: loaded (/etc/systemd/system/k3s.service; enabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-08 11:25:59 UTC; 11min ago
+       Docs: https://k3s.io
+   Main PID: 14347 (k3s-server)
+      Tasks: 94
+     Memory: 920.3M
+        CPU: 1min 11.221s
+Netid State  Recv-Q Send-Q                  Local Address:Port  Peer Address:PortProcess                                    
+udp   UNCONN 0      0                    10.21.11.10%ens5:68         0.0.0.0:*    users:(("systemd-network",pid=1833,fd=17))
+udp   UNCONN 0      0                             0.0.0.0:8472       0.0.0.0:*                                              
+udp   UNCONN 0      0                           127.0.0.1:323        0.0.0.0:*    users:(("chronyd",pid=2073,fd=5))         
+udp   UNCONN 0      0                               [::1]:323           [::]:*    users:(("chronyd",pid=2073,fd=6))         
+udp   UNCONN 0      0      [fe80::ff:f0ff:fe35:de6f]%ens5:546           [::]:*    users:(("systemd-network",pid=1833,fd=19))
+tcp   LISTEN 0      4096                        127.0.0.1:10010      0.0.0.0:*    users:(("containerd",pid=19151,fd=16))    
+tcp   LISTEN 0      4096                        127.0.0.1:10259      0.0.0.0:*    users:(("k3s-server",pid=14347,fd=225))   
+tcp   LISTEN 0      4096                        127.0.0.1:10258      0.0.0.0:*    users:(("k3s-server",pid=14347,fd=212))   
+tcp   LISTEN 0      4096                        127.0.0.1:10257      0.0.0.0:*    users:(("k3s-server",pid=14347,fd=157))   
+tcp   LISTEN 0      4096                        127.0.0.1:10256      0.0.0.0:*    users:(("k3s-server",pid=14347,fd=205))   
+tcp   LISTEN 0      4096                        127.0.0.1:10249      0.0.0.0:*    users:(("k3s-server",pid=14347,fd=206))   
+tcp   LISTEN 0      4096                        127.0.0.1:10248      0.0.0.0:*    users:(("k3s-server",pid=14347,fd=185))   
+tcp   LISTEN 0      4096                        127.0.0.1:6444       0.0.0.0:*    users:(("k3s-server",pid=14347,fd=18))    
+tcp   LISTEN 0      4096                                *:6443             *:*    users:(("k3s-server",pid=14347,fd=10))    
+tcp   LISTEN 0      4096                                *:10250            *:*    users:(("k3s-server",pid=14347,fd=178))   
+disabled
+enabled
+	

@@ -1,0 +1,39 @@
+# ci-artur-sapashev-7260, 2026-12-08 12:07:46 UTC, k6 from my laptop, load/peak.js, peak 300 requests per second
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<1000' p(95)=127.64ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 220586  183.831715/s
+    checks_succeeded...: 100.00% 220586 out of 220586
+    checks_failed......: 0.00%   0 out of 220586
+
+    ✓ status is 200
+
+    HTTP
+    http_req_duration..............: avg=120.97ms min=98.65ms med=116.63ms max=2.92s p(90)=125.15ms p(95)=127.64ms
+      { expected_response:true }...: avg=120.97ms min=98.65ms med=116.63ms max=2.92s p(90)=125.15ms p(95)=127.64ms
+    http_req_failed................: 0.00%  0 out of 220586
+    http_reqs......................: 220586 183.831715/s
+
+    EXECUTION
+    dropped_iterations.............: 213    0.17751/s
+    iteration_duration.............: avg=121.47ms min=98.74ms med=116.82ms max=2.92s p(90)=125.36ms p(95)=127.91ms
+    iterations.....................: 220586 183.831715/s
+    vus............................: 1      min=1           max=275
+    vus_max........................: 313    min=100         max=313
+
+    NETWORK
+    data_received..................: 249 MB 207 kB/s
+    data_sent......................: 10 MB  8.4 kB/s
+
+
+

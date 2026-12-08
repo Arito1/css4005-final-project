@@ -1,0 +1,12 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:37:33 UTC
+ client_addr |   state   | sync_state | replay_lag 
+-------------+-----------+------------+------------
+ 10.21.22.10 | streaming | async      | 
+(1 row)
+
+                                                    version                                                    
+---------------------------------------------------------------------------------------------------------------
+ PostgreSQL 18.7 on aarch64-amazon-linux-gnu, compiled by gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5), 64-bit
+(1 row)
+
+	

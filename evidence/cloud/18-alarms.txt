@@ -1,0 +1,12 @@
+# ci-artur-sapashev-7260, 2026-12-08 11:38:34 UTC
+-------------------------------------------------------------
+|                      DescribeAlarms                       |
++-----------------------------------------+-------+---------+
+|  ci-artur-sapashev-7260-5xx             |  10.0 |  OK     |
+|  ci-artur-sapashev-7260-db-disk-a       |  80.0 |  OK     |
+|  ci-artur-sapashev-7260-db-disk-b       |  80.0 |  OK     |
+|  ci-artur-sapashev-7260-node-cpu        |  70.0 |  OK     |
+|  ci-artur-sapashev-7260-p95-latency     |  1.0  |  OK     |
+|  ci-artur-sapashev-7260-replication-lag |  60.0 |  OK     |
+|  ci-artur-sapashev-7260-unhealthy-nodes |  0.0  |  ALARM  |
++-----------------------------------------+-------+---------+

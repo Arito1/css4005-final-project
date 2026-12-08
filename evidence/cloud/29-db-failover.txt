@@ -1,0 +1,14 @@
+# ci-artur-sapashev-7260, 2026-12-08 19:42 UTC
+1. stop the primary VM (i-05fc5e57972ea8c51). It must be really off before the replica accepts writes
+stopping
+2. record the new primary: 10.21.22.10
+2
+3. promote the replica
+t
+	
+4. wait for the app
+failover took 31 seconds (RTO: 3600)
+items before: 6, after: 6 (lost rows = difference; RPO: 15 minutes)
+requests: 28, not 200: 10
+first error: 00:43:19 500
+last error:  00:43:41 503
