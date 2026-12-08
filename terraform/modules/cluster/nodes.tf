@@ -27,12 +27,13 @@ locals {
 }
 
 resource "aws_launch_template" "this" {
-  for_each               = local.user_data
-  name                   = "${var.prefix}-${each.key}"
-  image_id               = var.ami_id
-  instance_type          = var.instance_type
-  user_data              = base64gzip(each.value) # cloud-init unpacks gzip; the limit is 16 KB
-  vpc_security_group_ids = [var.security_group_ids["k3s"]]
+  for_each      = local.user_data
+  name          = "${var.prefix}-${each.key}"
+  image_id      = var.ami_id
+  instance_type = var.instance_type
+  user_data     = base64gzip(each.value) # cloud-init unpacks gzip; the limit is 16 KB
+  # The server gets its group below, next to its fixed address: EC2 refuses a mix of the two.
+  vpc_security_group_ids = each.key == "k3s-agent" ? [var.security_group_ids["k3s"]] : null
 
   iam_instance_profile {
     name = var.instance_profiles[each.key]
@@ -68,8 +69,9 @@ resource "aws_launch_template" "this" {
 }
 
 resource "aws_instance" "server" {
-  subnet_id  = var.app_subnet_ids[0]
-  private_ip = var.server_ip
+  subnet_id              = var.app_subnet_ids[0]
+  private_ip             = var.server_ip
+  vpc_security_group_ids = [var.security_group_ids["k3s"]]
   launch_template {
     id      = aws_launch_template.this["k3s-server"].id
     version = "$Latest"

@@ -3,6 +3,7 @@ set -euo pipefail
 export PREFIX=ci-artur-sapashev-7260
 export AWS_REGION=${AWS_REGION:-eu-central-1} AWS_PAGER=""
 export MSYS_NO_PATHCONV=1 # Git Bash on Windows must not rewrite /paths
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8 AWS_CLI_OUTPUT_ENCODING=UTF-8 # and the AWS CLI must print UTF-8
 
 # instance_id NAME: k3s-server, postgres-a, postgres-b, clickhouse
 instance_id() {

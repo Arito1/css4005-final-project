@@ -37,8 +37,6 @@ resource "aws_launch_template" "this" {
   instance_type = each.value.type
   user_data     = base64gzip(local.user_data[each.key]) # cloud-init unpacks gzip; the limit is 16 KB
 
-  vpc_security_group_ids = [var.security_group_ids[each.value.role]]
-
   iam_instance_profile {
     name = var.instance_profiles[each.value.role]
   }
@@ -68,6 +66,8 @@ resource "aws_instance" "this" {
   for_each   = local.servers
   subnet_id  = var.subnet_ids[each.value.zone]
   private_ip = var.private_ips[each.key]
+  # Here and not in the launch template: EC2 refuses a fixed address with a template-level group.
+  vpc_security_group_ids = [var.security_group_ids[each.value.role]]
 
   launch_template {
     id      = aws_launch_template.this[each.key].id
