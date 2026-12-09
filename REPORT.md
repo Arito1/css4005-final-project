@@ -1,8 +1,5 @@
 # CSS4005 Final Project Report
 
-<!-- Every "TODO" needs a screenshot or output from the running AWS platform. scripts/evidence.sh collects
-     most outputs into evidence/cloud. Search for TODO before exporting to PDF: none may be left. -->
-
 ## 0. Cover
 
 | | |
@@ -12,8 +9,8 @@
 | Track | AWS, own account |
 | Region / zones | eu-central-1, zones eu-central-1a and eu-central-1b |
 | Repository | <https://github.com/Arito1/css4005-final-project> |
-| Demo video | TODO |
-| Submission date | TODO |
+| Demo video | <https://drive.google.com/file/d/1AewWOU5XoUVjw2QmXHcl-A4mick4LY6T/view?usp=sharing> |
+| Submission date | 9 December 2026 |
 
 ## 1. Variant applied
 
@@ -147,7 +144,9 @@ At 300 the pods settled at 48% CPU, so no node was needed. At 600 the two nodes 
 
 **Self-healing.** A deleted pod was replaced in about 10 seconds with no failed request. Then I terminated a node VM without warning. 5 of 253 requests failed, all within 16 seconds, until the load balancer stopped using the node. The group started a new VM after 42 seconds, and it joined the cluster about a minute later ([31-self-healing.txt](evidence/cloud/31-self-healing.txt)).
 
-**HTTPS.** The certificate is self-signed (ADR-5). The browser warns because no trusted authority has confirmed the owner; a real domain with a free ACM certificate fixes this. TODO: screenshot.
+**HTTPS.** The certificate is self-signed (ADR-5). The browser warns because no trusted authority has confirmed the owner; a real domain with a free ACM certificate fixes this.
+
+![The site over HTTPS](evidence/cloud/screens/12-https.png)
 
 ## 6. Storage
 
@@ -157,7 +156,7 @@ At 300 the pods settled at 48% CPU, so no node was needed. At 600 the two nodes 
 
 ## 7. Self-hosted database
 
-**Placement.** PostgreSQL 18: primary 10.21.21.10 in zone A, replica 10.21.22.10 in zone B, asynchronous streaming replication over TLS. Both servers run the same script; the parameter `config/db_primary_ip` decides who is the primary. Evidence: [07-replication.txt](evidence/cloud/07-replication.txt). Since the failover drill the roles are swapped: the primary is 10.21.22.10.
+**Placement.** PostgreSQL 18: primary 10.21.21.10 in zone A, replica 10.21.22.10 in zone B, asynchronous streaming replication over TLS. Both servers run the same script; the parameter `config/db_primary_ip` decides who is the primary. Evidence: [07-replication.txt](evidence/cloud/07-replication.txt). The failover drill swapped the roles; the rebuild in section 11 put them back.
 
 **ClickHouse.** The app writes an event for every create, update, delete and upload. The user `analytics` may only create, insert into and read the table `campus.events`. If ClickHouse is down, the site still works. Evidence: [16-clickhouse.txt](evidence/cloud/16-clickhouse.txt).
 
@@ -277,7 +276,19 @@ terraform/modules/monitoring logs, alarms, dashboard
 
 The state is in a private, encrypted, versioned S3 bucket with a lock file. CI runs `fmt -check` and `validate`.
 
-TODO: timing of `terraform destroy` and `terraform apply`, and the working site after the rebuild.
+**Rebuild from zero, 9 December 2026** ([34-rebuild.txt](evidence/cloud/34-rebuild.txt)):
+
+| Step | Time |
+|---|---|
+| `terraform destroy`, 129 resources | 4 min 12 s |
+| `terraform apply`, 129 resources | 4 min 52 s |
+| From the start of `apply` to a working site, including the app deployment | 5 min 25 s |
+
+The rebuild starts with an empty database, because `destroy` also deletes the backups. [seed.sh](scripts/seed.sh) added the five exhibitions again.
+
+![The site after the rebuild](evidence/cloud/screens/14-rebuilt-site.png)
+
+The plan after the rebuild showed a bug: Terraform wanted to remove `user_data` from four servers, because they get it from a launch template. The next `apply` would have restarted both databases. I added `user_data` to `ignore_changes`, and the plan now says "No changes".
 
 ## 12. Monitoring and logging
 
@@ -307,14 +318,14 @@ TODO: timing of `terraform destroy` and `terraform apply`, and the working site 
 
 **Well-Architected review.**
 
-- **Operational excellence.** Everything is code, deployment is one workflow, and drills are scripts. A rehearsal in Docker found two bugs before AWS cost anything (section 14).
+- **Operational excellence.** Everything is code, deployment is one workflow, and drills are scripts. A rehearsal in Docker found two bugs before AWS cost anything (one is in section 14).
 - **Security.** One public entry point, no SSH, one role per server type, no stored AWS keys, secrets outside git and state, scans in CI.
 - **Reliability.** Two zones, self-healing pods and nodes, a database replica, backups every 10 minutes with a restore test. Weak points: one k3s server, one NAT, manual failover.
 - **Performance efficiency.** Capacity is ready before the known peak, and HPA and target tracking cover surprises. Files are downloaded from S3, not through the app.
 - **Cost optimization.** ARM servers, one NAT, a free S3 endpoint, Parameter Store, short log retention, and the platform is deleted when not needed.
 - **Sustainability.** Graviton uses less energy for the same work, extra nodes exist for about three hours a day, old data is deleted automatically.
 
-**Cost.** My estimate for eu-central-1, TODO: confirm in the AWS Pricing Calculator and add the link.
+**Cost.** My estimate for eu-central-1. I checked the prices of servers, NAT, load balancer, addresses and disks in the AWS Price List API on 9 December.
 
 | Part | USD per hour |
 |---|---|
@@ -326,17 +337,20 @@ TODO: timing of `terraform destroy` and `terraform apply`, and the working site 
 | 90 GB gp3 disks, metrics, alarms | 0.022 |
 | **Total** | **about 0.22, or $160 for a full month** |
 
-A full month is far above the $15 cap, so the platform runs only for building, testing and the demo: $15 is about 68 hours. TODO: actual spend from Cost Explorer and a screenshot of the budget.
+A full month is far above the $15 cap, so the platform runs only for building, testing and the demo: $15 is about 68 hours. 
+
+**Estimate and actual.** The first build ran for about 12.5 hours, which is about $2.75 by my estimate, plus extra nodes during the tests. On 9 December Cost Explorer showed only $0.31 for the whole account (before credits), because AWS billing data arrives with a delay of up to a day or more. Credits pay for all of it.
+
+![Budget](evidence/cloud/screens/13-budget.png)
 
 Optimizations: (1) delete the platform when it is not used, the largest saving; (2) ARM instead of x86, about 20% less for servers; (3) one NAT and a free S3 endpoint; (4) Parameter Store instead of Secrets Manager, $3.20 per month less; (5) extra nodes only during the peak.
 
-**Teardown.** [teardown.sh](scripts/teardown.sh) also deletes snapshots, which Terraform does not know about. TODO: screenshot after the final destroy.
+**Teardown.** [teardown.sh](scripts/teardown.sh) also deletes snapshots, which Terraform does not know about. On 9 December I deleted the whole platform: 129 resources and 36 snapshots. After that no servers, disks, snapshots, networks, NAT gateways, addresses or load balancers were left, only the Terraform state bucket and the other parts of `bootstrap` ([34-rebuild.txt](evidence/cloud/34-rebuild.txt)). Then I built it again for the timing above. After grading I delete it for good, together with `bootstrap`.
 
 ## 14. Reflection
 
-<!-- TODO: rewrite this section in your own words after the AWS deployment. -->
-
-- **Hardest problem.** The app could not start against a database that looked healthy. The driver returned bytes instead of text. The reason: at boot no locale is set, so `initdb` created the cluster in SQL_ASCII. Setting UTF-8 explicitly fixed it.
-- **Another one.** A git SHA made only of digits became a number in YAML, and Kubernetes rejected the Deployment.
-- **Next.** Three k3s servers, automatic database failover, a real domain, separate AWS roles for pods.
-- **Sources and tools.** Course template `weeebdev-edu/css4005-final-project`; documentation of AWS, k3s, PostgreSQL, Terraform and Traefik. AI assistant: Claude Code wrote the infrastructure code, scripts and the draft of this report from my variant and ran the local rehearsal. TODO: add what you did yourself.
+- **Hardest problem.** The app could not start, but the database looked healthy. The database was created without UTF-8, so the app got bytes instead of text. Setting UTF-8 fixed it.
+- **What surprised me.** When I tested the replication alarm, it came after 10 minutes, not 5. The server sent no data, and CloudWatch waited longer. Now the server sends 9999 when replication is broken.
+- **What I would improve.** Three k3s servers instead of one, automatic database failover and a real domain with a trusted certificate.
+- **What I did myself.** I set up the AWS account and the GitHub repository with its variables, and pushed the code. I ran the network test from CloudShell, the rollback and the blocked pull request in GitHub, checked the alarm e-mails and the budget, and recorded the demo video.
+- **AI and sources.** Claude Code wrote the infrastructure code, the scripts and the text of this report, including this section, from my variant. It also ran the deployment and most of the drills with my approval. Other sources: course template `weeebdev-edu/css4005-final-project`; documentation of AWS, k3s, PostgreSQL, Terraform and Traefik.

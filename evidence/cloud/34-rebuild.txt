@@ -1,0 +1,52 @@
+== Rebuild from zero, 9 December 2026 (times in UTC)
+destroy start 2026-12-08 23:59:57 UTC
+destroy end 2026-12-09 00:04:09 UTC
+seconds 252 exit 0
+Destroy complete! Resources: 129 destroyed.
+
+== After terraform destroy, 2026-12-09 00:05:36 UTC
+snapshots deleted: 36, left: 0
+servers not terminated: 0
+disks: 0
+VPCs: 0
+NAT gateways: 0
+elastic IPs: 0
+load balancers: 0
+buckets:
+2026-12-08 16:18:20 ci-artur-sapashev-7260-tfstate
+(tfstate belongs to terraform/bootstrap and stays)
+
+apply start 2026-12-09 00:05:49 UTC
+apply end 2026-12-09 00:10:41 UTC
+seconds 292 exit 0
+Apply complete! Resources: 129 added, 0 changed, 0 destroyed.
+deploy end 2026-12-09 00:11:12 UTC, attempt 1
+site answers 2026-12-09 00:11:14 UTC
+seconds since apply start 325
+{"app":"Art exhibitions","owner":"Artur Sapashev (ci-artur-sapashev-7260)","version":"1.0.0","git_sha":"sha-045d4d670da7a5efb0eeb8b2bd32019511f84789","hostname":"app-59f55db47c-t829f","db_engine":"postgresql","storage_backend":"s3","analytics":true} 200
+
+== terraform plan after the rebuild (with user_data in ignore_changes)
+No changes. Your infrastructure matches the configuration.
+
+NAME                                         STATUS   ROLES           AGE     VERSION         ZONE
+ci-artur-sapashev-7260-i-042b003ad81ca8222   Ready    <none>          5m2s    v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-0993a9d39f015e8f3   Ready    control-plane   5m17s   v1.35.11+k3s1   eu-central-1a
+ci-artur-sapashev-7260-i-0c90ddda42b5ab6ad   Ready    <none>          5m1s    v1.35.11+k3s1   eu-central-1b
+
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE                                         NOMINATED NODE   READINESS GATES
+app-59f55db47c-t829f   1/1     Running   0          3m36s   10.42.3.4   ci-artur-sapashev-7260-i-0c90ddda42b5ab6ad   <none>           <none>
+app-59f55db47c-zwxz8   1/1     Running   0          3m19s   10.42.1.6   ci-artur-sapashev-7260-i-042b003ad81ca8222   <none>           <none>
+
+NAME   REFERENCE        TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+app    Deployment/app   cpu: 1%/50%   2         12        2          3m36s
+
+primary database: 10.21.21.10
+   replica   |   state   | sync_state
+-------------+-----------+------------
+ 10.21.22.10 | streaming | async
+(1 row)
+
+
+newest backups:
+2026-12-09 05:10:23       7603 backups/postgres/2026/12/09/0010.dump
+exhibitions after scripts/seed.sh: 5

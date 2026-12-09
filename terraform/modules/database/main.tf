@@ -79,7 +79,7 @@ resource "aws_instance" "this" {
   # A newer AMI must not silently replace a database. Patch on purpose, replica first:
   # terraform apply -replace='module.database.aws_instance.this["postgres-b"]'
   lifecycle {
-    ignore_changes = [launch_template]
+    ignore_changes = [launch_template, user_data] # user_data comes from the template
   }
 }
 

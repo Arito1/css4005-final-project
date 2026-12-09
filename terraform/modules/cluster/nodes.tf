@@ -78,7 +78,8 @@ resource "aws_instance" "server" {
   }
   tags = { Name = "${var.prefix}-k3s-server" }
   lifecycle {
-    ignore_changes = [launch_template] # replace on purpose, not because a new AMI came out
+    # Replace on purpose, not because a new AMI came out. user_data comes from the template.
+    ignore_changes = [launch_template, user_data]
   }
 }
 
